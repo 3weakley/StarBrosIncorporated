@@ -48,6 +48,7 @@ godot --headless --path project --script ../tools/smoke_test.gd
 ```
 DESIGN.md     prototype design
 SETUP.md      how to open, play, and tweak the project
+docs/SPEC.md  original project brief
 tools/        headless smoke test (smoke_test.gd)
 project/      Godot 4.8 project
   scenes/     gameplay scenes
@@ -56,5 +57,8 @@ project/      Godot 4.8 project
   resources/  wave and upgrade data
 ```
 
-- [DESIGN.md](DESIGN.md) — design notes
-- [SETUP.md](SETUP.md) — setup and how to change content
+## Docs
+
+- [docs/SPEC.md](docs/SPEC.md) — original brief / spec
+- [DESIGN.md](DESIGN.md) — plan: core loop, MVP, build order, milestones, open questions
+- [SETUP.md](SETUP.md) — setup and playtest guide
