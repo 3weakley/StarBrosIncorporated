@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+.import/
+export.cfg
+# export_presets.cfg is tracked on purpose.
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono / .NET build output
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.tmp
