@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/production_building.gd" id="1_prod"]
+[ext_resource type="PackedScene" path="res://scenes/soldier.tscn" id="2_soldier"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barracks"]
+size = Vector2(64, 56)
+
+[node name="Barracks" type="StaticBody2D"]
+collision_layer = 9
+collision_mask = 0
+script = ExtResource("1_prod")
+building_name = "Barracks"
+unit_scene = ExtResource("2_soldier")
+unit_cost = 40
+train_time = 5.0
+max_hp = 500.0
+train_action = "train_soldier"
+click_radius = 42.0
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.55, 0.4, 0.25, 1)
+polygon = PackedVector2Array(-32, -28, 32, -28, 32, 28, -32, 28)
+
+[node name="Door" type="Polygon2D" parent="."]
+color = Color(0.2, 0.15, 0.1, 1)
+polygon = PackedVector2Array(-8, 8, 8, 8, 8, 28, -8, 28)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_barracks")

@@ -1,0 +1,125 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Top" type="HBoxContainer" parent="."]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 900.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Minerals" type="Label" parent="Top"]
+layout_mode = 2
+text = "Minerals: 0"
+
+[node name="Timer" type="Label" parent="Top"]
+layout_mode = 2
+text = "Time 0:00"
+
+[node name="Level" type="Label" parent="Top"]
+layout_mode = 2
+text = "Level 1"
+
+[node name="XPBar" type="ProgressBar" parent="Top"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+show_percentage = false
+
+[node name="Bottom" type="VBoxContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -120.0
+offset_right = 320.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HeroLabel" type="Label" parent="Bottom"]
+layout_mode = 2
+text = "Hero HP"
+
+[node name="HeroHP" type="ProgressBar" parent="Bottom"]
+custom_minimum_size = Vector2(260, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="BaseLabel" type="Label" parent="Bottom"]
+layout_mode = 2
+text = "Base HP"
+
+[node name="BaseHP" type="ProgressBar" parent="Bottom"]
+custom_minimum_size = Vector2(260, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="Stance" type="Label" parent="Bottom"]
+layout_mode = 2
+text = "Army: Follow hero (F)"
+
+[node name="WaveLabel" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 88.0
+offset_bottom = 112.0
+grow_horizontal = 2
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Help" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 120.0
+grow_horizontal = 0
+horizontal_alignment = 2
+mouse_filter = 2
+text = "WASD move | Space camera follow/free
+Click building to select | Q worker | E soldier
+B Barracks (60) | T Turret (40) | F army stance
+1/2/3 pick upgrade"
+
+[node name="EndPanel" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -110.0
+offset_right = 260.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="EndLabel" type="Label" parent="EndPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1

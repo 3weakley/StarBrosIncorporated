@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/worker.gd" id="1_worker"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_worker"]
+radius = 9.0
+
+[node name="Worker" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_worker")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.95, 0.85, 0.3, 1)
+polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[node name="Bag" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.3, 0.9, 1, 1)
+polygon = PackedVector2Array(-4, -16, 4, -16, 4, -10, -4, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_worker")

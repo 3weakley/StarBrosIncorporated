@@ -1,0 +1,132 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/base.tscn" id="2_base"]
+[ext_resource type="PackedScene" path="res://scenes/hero.tscn" id="3_hero"]
+[ext_resource type="PackedScene" path="res://scenes/worker.tscn" id="4_worker"]
+[ext_resource type="PackedScene" path="res://scenes/resource_node.tscn" id="5_node"]
+[ext_resource type="Script" path="res://scripts/rts_camera.gd" id="6_cam"]
+[ext_resource type="Script" path="res://scripts/wave_manager.gd" id="7_waves"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="8_enemy"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://ui/upgrade_picker.tscn" id="10_pick"]
+[ext_resource type="PackedScene" path="res://scenes/barracks.tscn" id="11_barracks"]
+[ext_resource type="PackedScene" path="res://scenes/turret.tscn" id="12_turret"]
+[ext_resource type="Script" path="res://scripts/upgrade_data.gd" id="1_up"]
+[ext_resource type="Resource" path="res://resources/waves/wave_01.tres" id="13_wave_01"]
+[ext_resource type="Resource" path="res://resources/waves/wave_02.tres" id="14_wave_02"]
+[ext_resource type="Resource" path="res://resources/waves/wave_03.tres" id="15_wave_03"]
+[ext_resource type="Resource" path="res://resources/waves/wave_04.tres" id="16_wave_04"]
+[ext_resource type="Resource" path="res://resources/waves/wave_05.tres" id="17_wave_05"]
+[ext_resource type="Resource" path="res://resources/waves/wave_06.tres" id="18_wave_06"]
+[ext_resource type="Resource" path="res://resources/waves/wave_07.tres" id="19_wave_07"]
+[ext_resource type="Resource" path="res://resources/waves/wave_08.tres" id="20_wave_08"]
+[ext_resource type="Resource" path="res://resources/waves/wave_09.tres" id="21_wave_09"]
+[ext_resource type="Resource" path="res://resources/waves/wave_10.tres" id="22_wave_10"]
+[ext_resource type="Resource" path="res://resources/waves/wave_11.tres" id="23_wave_11"]
+[ext_resource type="Resource" path="res://resources/upgrades/damage.tres" id="30_up_damage"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_rate.tres" id="31_up_fire_rate"]
+[ext_resource type="Resource" path="res://resources/upgrades/range.tres" id="32_up_range"]
+[ext_resource type="Resource" path="res://resources/upgrades/speed.tres" id="33_up_speed"]
+[ext_resource type="Resource" path="res://resources/upgrades/max_hp.tres" id="34_up_max_hp"]
+[ext_resource type="Resource" path="res://resources/upgrades/unit_damage.tres" id="35_up_unit_damage"]
+[ext_resource type="Resource" path="res://resources/upgrades/worker_speed.tres" id="36_up_worker_speed"]
+[ext_resource type="Resource" path="res://resources/upgrades/xp_gain.tres" id="37_up_xp_gain"]
+[ext_resource type="Resource" path="res://resources/upgrades/pickup.tres" id="38_up_pickup"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+barracks_scene = ExtResource("11_barracks")
+turret_scene = ExtResource("12_turret")
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="Base" parent="Buildings" instance=ExtResource("2_base")]
+
+[node name="ResourceNodes" type="Node2D" parent="."]
+
+[node name="Node1" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(-300, -220)
+
+[node name="Node2" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(320, -240)
+
+[node name="Node3" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(-340, 260)
+
+[node name="Node4" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(300, 300)
+
+[node name="Node5" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(-850, -80)
+
+[node name="Node6" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(860, 120)
+
+[node name="Node7" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(60, -880)
+
+[node name="Node8" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(-120, 880)
+
+[node name="Node9" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(900, -800)
+
+[node name="Node10" parent="ResourceNodes" instance=ExtResource("5_node")]
+position = Vector2(-900, 820)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="North" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(0, -1450)
+
+[node name="East" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(1450, 0)
+
+[node name="South" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(0, 1450)
+
+[node name="West" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(-1450, 0)
+
+[node name="NorthEast" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(1100, -1100)
+
+[node name="SouthEast" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(1100, 1100)
+
+[node name="SouthWest" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(-1100, 1100)
+
+[node name="NorthWest" type="Marker2D" parent="SpawnPoints" groups=["spawn_points"]]
+position = Vector2(-1100, -1100)
+
+[node name="Units" type="Node2D" parent="."]
+
+[node name="Hero" parent="Units" instance=ExtResource("3_hero")]
+position = Vector2(0, 110)
+
+[node name="Worker1" parent="Units" instance=ExtResource("4_worker")]
+position = Vector2(-70, 90)
+
+[node name="Worker2" parent="Units" instance=ExtResource("4_worker")]
+position = Vector2(70, 90)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("6_cam")
+follow_target = NodePath("../Units/Hero")
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("7_waves")
+waves = Array[WaveData]([ExtResource("13_wave_01"), ExtResource("14_wave_02"), ExtResource("15_wave_03"), ExtResource("16_wave_04"), ExtResource("17_wave_05"), ExtResource("18_wave_06"), ExtResource("19_wave_07"), ExtResource("20_wave_08"), ExtResource("21_wave_09"), ExtResource("22_wave_10"), ExtResource("23_wave_11")])
+default_enemy_scene = ExtResource("8_enemy")
+
+[node name="HUD" parent="." instance=ExtResource("9_hud")]
+
+[node name="UpgradePicker" parent="." instance=ExtResource("10_pick")]
+upgrades = Array[UpgradeData]([ExtResource("30_up_damage"), ExtResource("31_up_fire_rate"), ExtResource("32_up_range"), ExtResource("33_up_speed"), ExtResource("34_up_max_hp"), ExtResource("35_up_unit_damage"), ExtResource("36_up_worker_speed"), ExtResource("37_up_xp_gain"), ExtResource("38_up_pickup")])
+
+[node name="BuildGhost" type="Polygon2D" parent="."]
+visible = false
+color = Color(1, 1, 1, 0.6)
+polygon = PackedVector2Array(-32, -28, 32, -28, 32, 28, -32, 28)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/wave_data.gd" id="1_wave"]
+
+[resource]
+script = ExtResource("1_wave")
+wave_name = "The horde"
+start_time = 540.0
+count = 42
+spawn_interval = 0.4
+spawn_points = Array[int]([])
+health_mult = 1.9
+speed_mult = 1.15
